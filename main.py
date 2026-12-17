@@ -9,6 +9,9 @@ def validate(text, limit=180):
     assert text.strip(), "entry must not be blank"
     assert "\n" not in text and "\r" not in text, "entry must be a single line"
     assert 1 <= len(text) <= limit, f"entry must be 1-{limit} characters"
+    # Recipe completeness: grams, grind cue, steep time, dilution, anti-bitterness secret.
+    for needle in ("100g", "800g", "coarse", "16h", "1:1", "never squeeze"):
+        assert needle in text, f"recipe missing {needle!r}"
     return text
 
 
